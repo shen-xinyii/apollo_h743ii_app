@@ -1,0 +1,6 @@
+board:
+  name: apollo_h743ii
+  full_name: ALIENTEK Apollo H743II
+  vendor: alientek
+  socs:
+    - name: stm32h743xx
