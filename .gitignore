@@ -1,0 +1,22 @@
+#JetBrains IDE
+.idea/
+
+#Build outputs
+build/
+cmake-build-*/
+out/
+
+#Cmake generated files
+CmakeCache.txt
+CmakeFiles/
+Makefile
+cmake_install.cmake
+
+#Binary / object files
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.exe
