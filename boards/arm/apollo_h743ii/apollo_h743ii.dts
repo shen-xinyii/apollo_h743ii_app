@@ -18,7 +18,7 @@
 		zephyr,shell-uart = &usart1;
 		zephyr,sram = &sram0;
 		zephyr,flash = &flash0;
-  		zephyr,flash-controller = &qspi_nor_flash;
+		zephyr,flash-controller = &qspi_nor_flash;
 	};
 
 	leds: leds {
@@ -40,19 +40,19 @@
 
 		user_button0: button_0 {
 			label = "btn0";
-			gpios = <&gpioh 3 GPIO_ACTIVE_HIGH>;
+			gpios = <&gpioh 3 GPIO_ACTIVE_LOW>;
 			zephyr,code = <INPUT_KEY_0>;
 		};
 
-  		user_button1: button_1 {
+		user_button1: button_1 {
 			label = "btn1";
-			gpios = <&gpioh 2 GPIO_ACTIVE_HIGH>;
+			gpios = <&gpioh 2 GPIO_ACTIVE_LOW>;
 			zephyr,code = <INPUT_KEY_1>;
 		};
 
-  		user_button2: button_2 {
+		user_button2: button_2 {
 			label = "btn2";
-			gpios = <&gpioc 13 GPIO_ACTIVE_HIGH>;
+			gpios = <&gpioc 13 GPIO_ACTIVE_LOW>;
 			zephyr,code = <INPUT_KEY_2>;
 		};
 	};
@@ -61,8 +61,8 @@
 		led0 = &red_led;
 		led1 = &green_led;
 		sw0 = &user_button0;
-  		sw1 = &user_button1;
-  		sw2 = &user_button2;
+		sw1 = &user_button1;
+		sw2 = &user_button2;
 	};
 };
 
@@ -107,7 +107,7 @@
 };
 
 &rng {
- 	status = "okay";
+	status = "okay";
 };
 
 &usart1 {
