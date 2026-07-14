@@ -1,0 +1,101 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Enable every general-purpose timer available on the STM32H743 as a counter
+ * device so the application can run TIM1..TIM17 at the same time.
+ *
+ * Notes for this SoC:
+ *   - TIM9/TIM10/TIM11 do NOT exist on the STM32H743, so they are absent here.
+ *   - TIM6/TIM7 are "basic" timers: they have no capture/compare channels and
+ *     therefore cannot serve counter *alarms*, but they still generate the
+ *     periodic UPDATE event, so the counter top-value callback works on them.
+ *   - Every timer uses the maximum prescaler (65535). At the board timer clock
+ *     this yields a tick rate low enough that even the 16-bit timers can count
+ *     a full 17-second period (TIM17) without overflowing their 0xFFFF range.
+ *     The application derives the real frequency from the driver at runtime, so
+ *     no clock value is hard-coded here.
+ */
+
+&timers1 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers2 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers3 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers4 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers5 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers6 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers7 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers8 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers12 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers13 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers14 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers15 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers16 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};
+
+&timers17 {
+	st,prescaler = <65535>;
+	status = "okay";
+	counter { status = "okay"; };
+};

@@ -1,0 +1,47 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Ethernet over RMII with a Microchip LAN8720(A) PHY.
+ *
+ * The board devicetree (boards/arm/apollo_h743ii/apollo_h743ii.dts) already
+ * enables &mac and &mdio and lists the RMII pins:
+ *
+ *   RMII pins   : REF_CLK=PA1, MDIO=PA2, MDC=PC1, CRS_DV=PA7,
+ *                 RXD0=PC4, RXD1=PC5, TXD0=PG13, TXD1=PG14, TX_EN=PB11
+ *   PHY address : 0 (see caveat below)
+ *
+ * This overlay only refines that base configuration for the LAN8720:
+ *   - pins a fixed, locally-administered MAC address so the printed address
+ *     and the ping target stay identical across resets and boards. Remove the
+ *     local-mac-address line to fall back to the driver's per-chip address,
+ *     which the STM32 HAL derives from the MCU unique ID (still valid, just not
+ *     constant between chips).
+ *
+ * LAN8720 clocking note:
+ *   On the STM32H7 the RMII 50 MHz clock is taken from the REF_CLK pin (PA1).
+ *   A LAN8720 module normally generates that 50 MHz itself (25 MHz crystal ->
+ *   internal PLL -> nINT/REFCLKO) and feeds it into PA1, so no extra
+ *   devicetree property is needed here.
+ *
+ * PHY address caveat:
+ *   The LAN8720 latches its SMI/MDIO address from the RXER/PHYAD0 strap at
+ *   reset. Most breakout boards leave it at 0, which matches reg = <0x00> in
+ *   the board devicetree. If MDIO reads fail at boot (the PHY driver logs a
+ *   read error / "no link"), your module likely straps address 1 -- change the
+ *   reg of eth_phy accordingly, e.g. by adding a &eth_phy { reg = <0x01>; };
+ *   block below.
+ */
+
+&mac {
+	/* Locally-administered unicast MAC (bit1 of the first octet set,
+	 * bit0 clear). Change freely; it just has to be unique on your LAN.
+	 */
+	local-mac-address = [02 80 E1 00 00 00];
+	status = "okay";
+};
+
+/* Example: uncomment if your LAN8720 straps to PHY address 1.
+ * &eth_phy {
+ *	reg = <0x01>;
+ * };
+ */

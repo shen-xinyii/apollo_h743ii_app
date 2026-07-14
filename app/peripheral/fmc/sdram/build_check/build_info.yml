@@ -1,0 +1,5 @@
+west:
+  command: E:\CodeEnv\zephyr\.venv\Scripts\west build -p always -b apollo_h743ii --build-dir
+    build_check .
+  topdir: E:\CodeEnv\zephyr
+  version: 1.5.0
